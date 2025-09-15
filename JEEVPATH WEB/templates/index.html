@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+    <title>JEEVPATH - Bridging Gaps, Saving Lives</title>
+    <meta name="description" content="JEEVPATH is a professional platform dedicated to bridging gaps in essential services and saving lives through innovative solutions and a dedicated team.">
+    <meta name="keywords" content="JEEVPATH, healthcare, support, community services, technology, saving lives">
+    <meta name="author" content="JEEVPATH">
+    
+    
+    <link rel="icon" href="static/favicon.ico" type="image/x-icon">
+
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+       
+        :root {
+            --primary-color: #2c6df1;
+            --primary-color-dark: #2056c7;
+            --text-dark: #1a202c;
+            --text-light: #5a6475;
+            --background-start: #eef1f8;
+            --background-end: #ffffff;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(44, 109, 241, 0.1);
+            --card-hover-shadow: 0 8px 15px rgba(0, 0, 0, 0.08), 0 15px 30px rgba(44, 109, 241, 0.15);
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(180deg, var(--background-start) 0%, var(--background-end) 30%);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+      
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            overflow: hidden; 
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color-dark);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(44, 109, 241, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(44, 109, 241, 0.2);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .mb-2rem { margin-bottom: 2rem !important; } 
+        .margin-top-large { margin-top: 2.5rem; }
+
+    
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.75rem; 
+        }
+
+        .logo-text {
+            color: var(--text-dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .nav-logo:hover .logo-text {
+            color: var(--primary-color);
+        }
+
+        .svg-logo {
+            height: 65px; 
+            width: auto;
+            transition: height var(--transition-speed) ease;
+        }
+        .svg-logo .shape {
+            fill: var(--primary-color);
+            transition: fill 0.3s ease;
+        }
+        .svg-logo .text {
+            fill: var(--text-dark);
+            font-weight: 700;
+            font-size: 28px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            transition: fill 0.3s ease;
+        }
+
+    
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.6);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 0.5rem 0; 
+            transition: all var(--transition-speed) ease-in-out;
+            
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06); 
+        }
+        
+        .header.scrolled {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06); 
+            padding: 0.25rem 0; 
+            background-color: rgba(255, 255, 255, 0.8);
+          
+            border-bottom-color: rgba(0, 0, 0, 0.08); 
+        }
+       
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header.scrolled .svg-logo {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+        }
+
+      
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .shape-blob {
+            position: absolute;
+            background: linear-gradient(
+                45deg,
+                rgba(44, 109, 241, 0.3) 0%,
+                rgba(44, 109, 241, 0.05) 100%
+            );
+            filter: blur(80px);
+            border-radius: 50% 60% 70% 50% / 50% 50% 60% 60%;
+            animation: move-blob 15s infinite ease-in-out alternate;
+            z-index: -2;
+        }
+        .shape-blob.one {
+            width: 450px; height: 450px;
+            top: -100px; left: -150px;
+            animation-duration: 20s;
+        }
+        .shape-blob.two {
+            width: 550px; height: 550px;
+            bottom: -200px; right: -200px;
+            animation-direction: alternate-reverse;
+            animation-duration: 25s;
+        }
+
+        @keyframes move-blob {
+            from {
+                transform: rotate(0deg) scale(1) translate(0px, 0px);
+            }
+            to {
+                transform: rotate(360deg) scale(1.1) translate(20px, 30px);
+            }
+        }
+        
+        .hero-content {
+            opacity: 0;
+            animation: fadeInContent 1s forwards ease-out 0.5s;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content span {
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInText 0.8s forwards cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .hero-content span:nth-child(1) { animation-delay: 0.8s; }
+        .hero-content span:nth-child(2) { animation-delay: 1.0s; }
+        .hero-content span:nth-child(3) { animation-delay: 1.2s; }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInText 0.8s forwards cubic-bezier(0.19, 1, 0.22, 1);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes fadeInContent { to { opacity: 1; } }
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+       
+        #feedback { background-color: var(--background-start); }
+        .slider-container { position: relative; max-width: 800px; margin: auto; overflow: hidden; padding: 2rem 0; }
+        .slides { display: flex; transition: transform var(--transition-speed) ease-in-out; }
+        .slide { min-width: 100%; padding: 2rem; text-align: center; }
+        .slide blockquote { font-size: 1.3rem; font-style: italic; color: var(--text-light); margin-bottom: 1.5rem; position: relative; }
+        .slide blockquote::before, .slide blockquote::after { content: '“'; font-size: 4rem; color: rgba(44, 109, 241, 0.15); position: absolute; line-height: 1; }
+        .slide blockquote::before { top: -1.5rem; left: -1rem; }
+        .slide blockquote::after { content: '”'; bottom: -3rem; right: -1rem; }
+        .slide p { font-weight: 600; font-size: 1rem; }
+        .slider-nav { text-align: center; margin-top: 1rem; }
+        .dot { cursor: pointer; height: 12px; width: 12px; margin: 0 5px; background-color: #ccc; border-radius: 50%; display: inline-block; transition: background-color var(--transition-speed) ease; }
+        .dot.active, .dot:hover { background-color: var(--primary-color); }
+        
+       
+        .scroller-container {
+            max-width: 100%;
+            overflow-x: hidden;
+           
+        }
+
+        .scroller-container[data-animated="true"] > .services-grid {
+            animation: scroll 40s linear infinite;
+        }
+
+        .scroller-container:hover .services-grid {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            to {
+                
+                transform: translate(calc(-50% - 1rem)); 
+            }
+        }
+        
+      
+        .services-grid {
+           
+            display: flex;
+            flex-wrap: nowrap; 
+            justify-content: flex-start; 
+            gap: 2rem;
+            width: max-content; 
+        }
+
+        .service-card {
+           
+            background: rgba(255, 255, 255, 0.5);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(44, 109, 241, 0.08);
+            transition: all var(--transition-speed) ease-in-out;
+            
+            
+            flex: 0 0 280px;
+            max-width: 280px;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 30px rgba(44, 109, 241, 0.15);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover i {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .service-card p { color: var(--text-light); }
+        
+    
+        #about {
+            position: relative;
+            padding: 8rem 0;
+            background-image: url('https://images.unsplash.com/photo-1516542949755-a8a252281b37?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; 
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(238, 241, 248, 0.7)); 
+            z-index: 1;
+        }
+
+        #about .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-text {
+            max-width: 800px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.35);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition-speed) ease-in-out, box-shadow var(--transition-speed) ease-in-out;
+        }
+
+        .about-text:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: var(--card-hover-shadow);
+        }
+        
+        .about-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-dark);
+            flex-basis: 200px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 25px rgba(44, 109, 241, 0.15);
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            transition: transform var(--transition-speed) cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .feature-item:hover i {
+            transform: scale(1.2) rotate(-8deg);
+        }
+        
+        .feature-item span {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about-text p { margin-bottom: 1rem; color: var(--text-dark); font-size: 1.1rem; }
+        
+        #timeline {
+            background-color: var(--background-end);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--background-start), var(--primary-color), var(--background-start));
+            border-radius: 2px;
+            box-shadow: 0 0 15px rgba(44, 109, 241, 0.3);
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0; 
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .timeline-item:nth-child(odd) { left: 0; }
+        .timeline-item:nth-child(even) { left: 50%; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 30px;
+            background-color: white;
+            border: 5px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(44, 109, 241, 0.5);
+            transition: transform var(--transition-speed) ease;
+        }
+        .timeline-item:nth-child(even)::after { left: -10px; }
+        
+        .timeline-item:hover::after {
+            transform: scale(1.2);
+        }
+
+        
+        .timeline-item.animate-on-scroll { transform: scale(0.9); }
+        .timeline-item.animate-on-scroll.is-visible { transform: scale(1); opacity: 1; }
+
+        .timeline-content {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.5);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            position: relative;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-speed) ease-in-out;
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .timeline-content i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .timeline-item:hover .timeline-content i {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .timeline-content p { color: var(--text-light); }
+
+        .timeline-content::before {
+            content: ' ';
+            height: 0;
+            position: absolute;
+            top: 28px;
+            width: 0;
+            z-index: 1;
+            border: solid 10px;
+            border-color: transparent transparent transparent rgba(255, 255, 255, 0.5);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before { right: -20px; }
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -20px;
+            border-color: transparent rgba(255, 255, 255, 0.5) transparent transparent;
+        }
+        
+        #team { background-color: var(--background-start); }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .team-member { text-align: center; }
+        .team-member-img {
+            position: relative; width: 180px; height: 180px;
+            border-radius: 50%; overflow: hidden; margin: 0 auto 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition-speed) ease;
+        }
+        .team-member-img:hover { transform: scale(1.05); }
+        .team-member-img img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .social-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(44, 109, 241, 0.8);
+            display: flex; justify-content: center; align-items: center; gap: 1.5rem;
+            opacity: 0; transition: opacity var(--transition-speed) ease-in-out;
+        }
+
+        .team-member-img:hover .social-overlay { opacity: 1; }
+        .social-overlay a { color: white; font-size: 1.5rem; transition: transform 0.2s ease; }
+        .social-overlay a:hover { transform: scale(1.2) rotate(10deg); }
+        
+        .team-member h3 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+        .team-member p { color: var(--text-light); font-style: italic; }
+        
+        .faq-accordion { max-width: 800px; margin: auto; }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.4);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background var(--transition-speed) ease;
+        }
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        
+        .faq-question {
+            width: 100%; background: none; border: none; text-align: left;
+            padding: 1.5rem 1rem; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit;
+        }
+        
+        .faq-question:hover { color: var(--primary-color); }
+        .faq-question i { transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); font-size: 1.2rem; color: var(--primary-color); } 
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; background-color: rgba(249, 250, 251, 0.7); }
+        .faq-answer p { padding: 1.5rem; color: var(--text-light); }
+        .faq-item.active .faq-answer { max-height: 300px; }
+        .faq-item.active .faq-question i { transform: rotate(135deg); }
+        
+        
+        #blog {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 800px;
+        }
+        .blog-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 0 5rem;
+        }
+        .book-container {
+            perspective: 3000px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .book {
+            width: 400px;
+            height: 600px; 
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+            border-radius: 10px;
+        }
+        .paper {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+        .paper.flipped { transform: rotateY(-180deg); }
+        .front, .back {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            backface-visibility: hidden;
+            border-radius: 0 10px 10px 0;
+            overflow: hidden;
+            background-color: #fff; 
+        }
+        .front { z-index: 1; box-shadow: 0 5px 15px rgba(0,0,0,0.1) inset;}
+        .back { transform: rotateY(180deg); box-shadow: 0 5px 15px rgba(0,0,0,0.1) inset; }
+       
+        #p1 { z-index: 6; } #p2 { z-index: 5; } #p3 { z-index: 4; } #p4 { z-index: 3; } #p5 { z-index: 2; } #p6 { z-index: 1; }
+       
+        #p1.flipped { z-index: 1; } #p2.flipped { z-index: 2; } #p3.flipped { z-index: 3; } #p4.flipped { z-index: 4; } #p5.flipped { z-index: 5; } #p6.flipped { z-index: 6; }
+
+        .book-page-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background-color: rgba(0,0,0,0.3);
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .book-nav-btn:hover {
+            background-color: rgba(0,0,0,0.5);
+            transform: translateY(-50%) scale(1.1);
+            opacity: 1;
+        }
+
+        .book-nav-btn:disabled {
+            opacity: 0.2;
+            cursor: not-allowed;
+            transform: translateY(-50%) scale(1);
+        }
+
+        #prev-btn { left: 0; }
+        #next-btn { right: 0; }
+
+        .back-cover {
+            background-color: #333;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .back-cover img {
+          
+            width: 50%;
+            height: auto;
+            filter: brightness(0) invert(1);
+            opacity: 0.5;
+        }
+
+
+        #contact { background: linear-gradient(0deg, var(--background-start) 0%, white 100%); }
+        .contact-container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: stretch; }
+        .contact-info, .contact-form { background: rgba(255, 255, 255, 0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(44, 109, 241, 0.07); padding: 2.5rem; }
+        .contact-info h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .contact-info p { margin-bottom: 2rem; color: var(--text-light); }
+        .contact-social-links a { color: var(--text-dark); font-size: 1.8rem; margin-right: 1.5rem; transition: color var(--transition-speed) ease;}
+        .contact-social-links a:hover { color: var(--primary-color); }
+        .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group input, .form-group textarea { padding: 1rem; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; background-color: rgba(255, 255, 255, 0.5); }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(44, 109, 241, 0.2); background-color: #fff; }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+        #form-message { margin-top: 1rem; padding: 1rem; border-radius: 8px; display: none; text-align: center; }
+        #form-message.success { background-color: #d1fae5; color: #065f46; display: block;}
+        #form-message.error { background-color: #fee2e2; color: #991b1b; display: block;}
+        
+        .footer {
+            background-color: var(--text-dark); color: #a0aec0;
+            padding: 4rem 2rem;
+        }
+        .footer-grid { 
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-column h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-logo {
+            filter: brightness(0) invert(1);
+        }
+        
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+        .footer-links a, .footer-column p, .footer-column a { color: #a0aec0; text-decoration: none; transition: color var(--transition-speed); }
+        .footer-links a:hover, .footer-column a:hover { color: white; }
+        
+        .footer-socials { display: flex; gap: 1rem; }
+        .footer-socials a { color: #a0aec0; font-size: 1.5rem; transition: all 0.3s ease; }
+        .footer-socials a:hover {
+            color: white;
+            transform: translateY(-3px);
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .scroll-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; background-color: var(--primary-color); color: white; border-radius: 50%; border: none; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); opacity: 0; visibility: hidden; transform: translateY(20px); transition: all var(--transition-speed) ease; z-index: 1000; }
+        .scroll-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-to-top:hover { background-color: var(--primary-color-dark); }
+        
+       
+        .footer-logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+           
+            margin-bottom: 1rem; 
+        }
+
+        .footer-logo-text {
+            color: white;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        
+       
+        .logo-animate {
+            animation: flip-3d 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .text-animate {
+            animation: fade-slide-up 0.7s 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0; 
+        }
+        
+        
+        @keyframes flip-3d {
+            0% { transform: perspective(400px) rotateY(0); }
+            50% { transform: perspective(400px) rotateY(180deg) scale(1.1); }
+            100% { transform: perspective(400px) rotateY(360deg) scale(1); }
+        }
+
+        @keyframes fade-slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+       
+
+
+        @media (max-width: 992px) {
+            .contact-container { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            html { font-size: 15px; }
+            .hero-content h1 { font-size: 3rem; }
+            .section-title { font-size: 2rem; }
+            .nav-links { position: fixed; top: 0; right: -100%; width: 70%; height: 100vh; flex-direction: column; justify-content: center; align-items: center; background-color: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.4s ease-in-out; }
+            .nav-links.open { right: 0; }
+            .hamburger { display: flex; z-index: 1001; }
+            .hamburger.open .bar:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.open .bar:nth-child(2) { opacity: 0; }
+            .hamburger.open .bar:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+            #about { padding: 6rem 0; background-attachment: scroll; }
+            .contact-container { gap: 2.5rem; }
+            
+            .blog-wrapper { padding: 0 4rem; }
+            .book { transform: scale(0.8); }
+            
+            .footer-grid { text-align: center; }
+            .footer-column h4::after { left: 50%; transform: translateX(-50%); }
+            .footer-socials { justify-content: center; }
+            
+            .footer-logo-wrapper { justify-content: center; }
+            
+          
+            .timeline-container::before { left: 15px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 15px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item::after { left: 5px; }
+            .timeline-content::before { left: -20px; border-color: transparent rgba(255, 255, 255, 0.5) transparent transparent; }
+
+        }
+        
+        @media (max-width: 480px) {
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 80%; text-align: center; }
+
+            .blog-wrapper { padding: 0 3.5rem; }
+            .book { width: 320px; height: 480px; } 
+            #prev-btn { left: -5px; } 
+            #next-btn { right: -5px; }
+
+          
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container navbar">
+            <a href="#home" class="nav-logo">
+                <img src="static/JEEVPATH.png" alt="JEEVPATH Logo" class="svg-logo">
+                <span class="logo-text">JEEVPATH</span>
+            </a>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                    <li><a href="#faq" class="nav-link">FAQs</a></li>
+                    <li><a href="#blog" class="nav-link">Blog</a></li>
+                    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="shape-blob one"></div>
+            <div class="shape-blob two"></div>
+            <div class="container hero-content">
+                <h1><span>Welcome to JEEVPATH</span><span>BRIDGING GAPS</span><span>SAVING LIVES</span></h1>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Know More →</a>
+                    <a href="{{ url_for('feedback_page') }}" class="btn btn-secondary">Give Feedback</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <div class="container animate-on-scroll">
+                <div class="slider-container">
+                    <div class="slides">
+                        <div class="slide"><blockquote>Growing up in a village without healthcare, I witnessed many lives lost without knowing the cause: we developed JEEVPATH</blockquote><p>— Vishma Pasayat, Founder</p></div>
+                        <div class="slide"><blockquote>JEEVPATH is a hope of light for people living in dark, because its affordable for everyone , from anywhere</blockquote><p>— Binay Binit Lenka, R & D cell</p></div>
+                        <div class="slide"><blockquote>JEEVPATH is not just about healthcare , it is about rewriting the story of healing for those who have long been unseen, bringing dignity, hope, and life to underserved communities</blockquote><p>— Anisha Banerjee, Business Analyst</p></div>
+                        <div class="slide"><blockquote>I was amazed by the efficiency of their service...</blockquote><p>— Subhendu Kumar Behera, co-founder</p></div>
+                    </div>
+                    <div class="slider-nav"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">SERVICES</h2>
+                <div class="services-grid">
+                    <div class="service-card"><i class="fas fa-heart-pulse"></i><h3>Emergency Support</h3><p>Providing rapid access to critical healthcare services and emergency response networks when every second counts.</p></div>
+                    <div class="service-card"><i class="fas fa-handshake-angle"></i><h3>Resource Connection</h3><p>Connecting individuals and organizations with essential resources, from medical supplies to volunteer networks.</p></div>
+                    <div class="service-card"><i class="fas fa-microphone-lines"></i><h3>Community Outreach</h3><p>Engaging communities through awareness campaigns and educational programs to foster a proactive support system.</p></div>
+                    <div class="service-card"><i class="fas fa-magnifying-glass-chart"></i><h3>Data-Driven Insights</h3><p>Utilizing data analytics to identify service gaps, predict needs, and optimize resource allocation for maximum impact.</p></div>
+                    <div class="service-card"><i class="fas fa-users-gear"></i><h3>Volunteer Management</h3><p>A robust platform for recruiting, training, and coordinating volunteers to ensure efficient and effective support on the ground.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <div class="about-text animate-on-scroll">
+                    <h2 class="section-title mb-2rem">Why Choose Us</h2>
+                    <p>At JEEVPATH, our mission is born from a simple yet profound belief: everyone deserves timely access to life-saving services... We are a dedicated partner in building a healthier, more resilient community.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ribbon"></i>
+                            <span>Dedication</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-microchip"></i>
+                            <span>Innovation</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-people-group"></i>
+                            <span>Community</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="timeline">
+            <div class="container">
+                <h2 class="section-title">Our Roadmap</h2>
+                <div class="timeline-container">
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-bullhorn"></i>
+                            <h3>Week 1: Foundation & Awareness</h3>
+                            <p>Prioritise data collection and introduce self-designed campaigns to build mass awareness and lay the groundwork.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Week 2-3: Community Engagement</h3>
+                            <p>Select a target village and conduct targeted campaigns on maternal health, malnutrition, and STDs through the Gram Panchayat Sabha.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-comments"></i>
+                            <h3>Week 4: Feedback & Planning</h3>
+                            <p>Conduct post-health checkups, maintain consistent communication, and gather community feedback to create our first service plan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-chart-pie"></i>
+                            <h3>Week 5-6: Data Analysis</h3>
+                            <p>Compile and clean all collected health data, categorizing it by age, gender, and household to uncover key health trends.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-poll"></i>
+                            <h3>Week 7: Deep Dive Survey</h3>
+                            <p>Execute a comprehensive health survey including psychological assessments to generate deep, nuanced community insights.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-content">
+                            <i class="fas fa-rocket"></i>
+                            <h3>Week 9: Project Launch</h3>
+                            <p>Finalise and launch detailed service plans, including mental health programs and observation clubs, as our initial step towards scaling up.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+
+        <section id="team">
+            <div class="container">
+                <h2 class="section-title">Our Team</h2>
+                <div class="team-grid">
+                   
+                    <div class="team-member animate-on-scroll"><div class="team-member-img"><img src="static/VISHMA.png" alt="Team Member 1" loading="lazy"><div class="social-overlay"><a href="https://www.linkedin.com/in/vishmapasayat" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="mailto:vishmapasayat003@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div><h3>Vishma Pasayat</h3><p>Founder</p></div>
+                    <div class="team-member animate-on-scroll delay-1"><div class="team-member-img"><img src="static/SUBHENDU.png" alt="Team Member 2" loading="lazy"><div class="social-overlay"><a href="https://www.linkedin.com/in/subhendukumarbehera?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="mailto:kumarsubhendu2003@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div><h3>Subhendu Ku. Behera</h3><p>Co-Founder</p></div>
+                    <div class="team-member animate-on-scroll delay-2"><div class="team-member-img"><img src="static/ANISHA.png" alt="Team Member 3" loading="lazy"><div class="social-overlay"><a href="https://www.linkedin.com/in/anishabanerjee1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="mailto:anishabanerjee675@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div><h3>Anisha Banerjee</h3><p>Business Analyst</p></div>
+                    <div class="team-member animate-on-scroll delay-3"><div class="team-member-img"><img src="static/BINAY.png" alt="Team Member 4" loading="lazy"><div class="social-overlay"><a href="https://www.linkedin.com/in/binaybinitlenka?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="mailto:binaybinitlenka@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div></div><h3>Binay Binit Lenka</h3><p>R & D cell</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container animate-on-scroll">
+                <h2 class="section-title">FAQs</h2>
+                <div class="faq-accordion">
+                    <div class="faq-item"><button class="faq-question" aria-expanded="false">What is JEEVPATH?<i class="fas fa-plus"></i></button><div class="faq-answer"><p>JEEVPATH is a social initiative dedicated to improving access to healthcare in underserved communities, aiming to bridge the gap between need and availability.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" aria-expanded="false">Why the name ‘JEEVPATH’?<i class="fas fa-plus"></i></button><div class="faq-answer"><p>The word “JEEVPATH” means “Path of Life.” It reflects the mission of guiding people toward better health and well-being.</p></div></div>
+                     <div class="faq-item"><button class="faq-question" aria-expanded="false">Is JEEVPATH only for rural areas?<i class="fas fa-plus"></i></button><div class="faq-answer"><p>The main focus is rural and semi-urban regions, but its principles can benefit any underserved community.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" aria-expanded="false">How is JEEVPATH different from others?<i class="fas fa-plus"></i></button><div class="faq-answer"><p>Unlike conventional approaches, JEEVPATH focuses on real community voices, practical challenges, and sustainable solutions rather than just short-term fixes.</p></div></div>
+                    <div class="faq-item"><button class="faq-question" aria-expanded="false">What problem is JEEVPATH solving?<i class="fas fa-plus"></i></button><div class="faq-answer"><p>It addresses the long-standing issue of limited healthcare reach in rural areas where distance, cost, and awareness create obstacles.</p></div></div>
+                </div>
+            </div>
+        </section>
+        
+       
+        <section id="blog">
+            <div class="container">
+                <h2 class="section-title">Our Story in Pictures</h2>
+                <div class="blog-wrapper">
+                    <button id="prev-btn" class="book-nav-btn" aria-label="Previous Page"><i class="fas fa-chevron-left"></i></button>
+                    <div class="book-container">
+                        <div class="book" id="book">
+                
+                            <div id="p1" class="paper">
+                                <div class="front">
+                                    <div class="book-page-content">
+                                       
+                                        <img src="static/jeevpath_cover.jpg" alt="JEEVPATH - Bridging Gaps, Saving Lives">
+                                    </div>
+                                </div>
+                                <div class="back">
+                                    <div class="book-page-content">
+                                        <img src="static/page1.jpg" alt="Blog post image 1" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div id="p2" class="paper">
+                                <div class="front">
+                                    <div class="book-page-content">
+                                        <img src="static/page2.jpg" alt="Blog post image 2" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="back">
+                                    <div class="book-page-content">
+                                        <img src="static/page3.jpg" alt="Blog post image 3" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="p3" class="paper">
+                                <div class="front">
+                                    <div class="book-page-content">
+                                        <img src="static/page4.jpg" alt="Blog post image 4" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="back">
+                                    <div class="book-page-content">
+                                        <img src="static/page5.jpg" alt="Blog post image 5" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="p4" class="paper">
+                                <div class="front">
+                                    <div class="book-page-content">
+                                        <img src="static/page6.jpg" alt="Blog post image 6" loading="lazy">
+                                    </div>
+                                </div>
+                                <div class="back">
+                                    <div class="book-page-content back-cover">
+                                        <img src="static/JEEVPATH.png" alt="JEEVPATH Logo">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="next-btn" class="book-nav-btn" aria-label="Next Page"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+      
+        
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-container">
+                    
+                    <div class="contact-info animate-on-scroll"><h3>Get in Touch</h3><p>We’re here to help and answer any question you might have...</p><p><strong>Address:</strong><br>Biju Patnaik University of Technology Rourkela Odisha...</p><a href="https://maps.app.goo.gl/RbLZea7qC1ZbYZPw5" target="_blank" rel="noopener" class="btn btn-secondary">View on Google Maps</a><div class="contact-social-links margin-top-large"><a href="https://x.com/jeevpath?t=NiTfYuoCcEvPKLSDJQ67rg&s=09" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a><a href="https://www.instagram.com/jeevpath?igsh=YmF6dXhpbnUwZTkw" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.linkedin.com/in/jeevpath" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></div></div>
+                    <form class="contact-form animate-on-scroll" id="contact-form" novalidate><div class="form-group"><label for="name" class="sr-only">Name</label><input type="text" id="name" name="name" placeholder="Your Name" required></div><div class="form-group"><label for="email" class="sr-only">Email</label><input type="email" id="email" name="email" placeholder="Your Email" required></div><div class="form-group"><label for="message" class="sr-only">Message</label><textarea id="message" name="message" placeholder="Your Message" required></textarea></div><button type="submit" class="btn btn-primary">Send Message</button><div id="form-message"></div></form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+               
+                <a href="#home" class="footer-logo-wrapper" id="footer-logo-container">
+                     <img src="static/JEEVPATH.png" alt="JEEVPATH Logo" class="svg-logo footer-logo" id="footer-logo-img">
+                     <span class="footer-logo-text" id="footer-logo-text">JEEVPATH</span>
+                </a>
+              
+                <p>Bridging gaps in rural healthcare to ensure everyone has access to the services they need, when they need them.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>BPUT, Rourkela, Odisha</p>
+               
+                <p><a href="mailto:jeevpath2025@gmail.com">jeevpath2025@gmail.com</a></p>
+                <p><a href="tel:+916372729316">+91 6372729316</a></p>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <p>Stay connected with our mission on social media.</p>
+            
+                <div class="footer-socials">
+                    <a href="https://x.com/jeevpath?t=NiTfYuoCcEvPKLSDJQ67rg&s=09" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/jeevpath?igsh=YmF6dXhpbnUwZTkw" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/jeevpath" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2025 JEEVPATH. All Rights Reserved.  crafted with care by coderpawn
+            </p>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTopBtn" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const header = document.getElementById('header');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section');
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+
+        let currentSection = '';
+        sections.forEach(section => {
+            if (pageYOffset >= section.offsetTop - 150) {
+                currentSection = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+        
+        scrollToTopBtn.classList.toggle('visible', window.scrollY > 300);
+    });
+
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        navMenu.classList.toggle('open');
+    });
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navMenu.classList.contains('open')) {
+                hamburger.classList.remove('open');
+                navMenu.classList.remove('open');
+            }
+        });
+    });
+
+    const slidesContainer = document.querySelector('.slides');
+    const slides = document.querySelectorAll('.slide');
+    const navContainer = document.querySelector('.slider-nav');
+    if (slides.length > 0) {
+        let currentIndex = 0;
+        let slideInterval;
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot'); if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => { goToSlide(i); resetInterval(); });
+            navContainer.appendChild(dot);
+        });
+        const dots = document.querySelectorAll('.dot');
+        function updateDots(index) { dots.forEach(dot => dot.classList.remove('active')); dots[index].classList.add('active'); }
+        function goToSlide(index) { slidesContainer.style.transform = `translateX(-${index * 100}%)`; currentIndex = index; updateDots(index); }
+        function nextSlide() { goToSlide((currentIndex + 1) % slides.length); }
+        function startInterval() { slideInterval = setInterval(nextSlide, 6000); }
+        function resetInterval() { clearInterval(slideInterval); startInterval(); }
+        document.querySelector('.slider-container').addEventListener('mouseenter', () => clearInterval(slideInterval));
+        document.querySelector('.slider-container').addEventListener('mouseleave', startInterval);
+        startInterval();
+    }
+    
+    
+    const servicesGrid = document.querySelector('.services-grid');
+    if (servicesGrid) {
+        
+        const scrollerContainer = document.createElement('div');
+        scrollerContainer.classList.add('scroller-container');
+
+       
+        servicesGrid.parentNode.insertBefore(scrollerContainer, servicesGrid);
+        scrollerContainer.appendChild(servicesGrid);
+        
+        
+        const cards = scrollerContainer.querySelectorAll('.service-card');
+        cards.forEach(card => {
+            card.classList.remove('animate-on-scroll', 'delay-1', 'delay-2', 'delay-3', 'delay-4');
+            card.classList.add('is-visible'); 
+        });
+
+    
+        const originalCards = Array.from(servicesGrid.children);
+        originalCards.forEach(card => {
+            const clone = card.cloneNode(true);
+            clone.setAttribute('aria-hidden', true); 
+            servicesGrid.appendChild(clone);
+        });
+
+       
+        scrollerContainer.setAttribute("data-animated", "true");
+    }
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            const wasActive = item.classList.contains('active');
+            faqItems.forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            });
+            if (!wasActive) {
+                item.classList.add('active');
+                question.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+    
+    const animatedElements = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    animatedElements.forEach(el => observer.observe(el));
+
+
+    const contactForm = document.getElementById('contact-form');
+    const formMessage = document.getElementById('form-message');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = contactForm.querySelector('#name').value.trim();
+        const email = contactForm.querySelector('#email').value.trim();
+        const message = contactForm.querySelector('#message').value.trim();
+        if (name === '' || email === '' || message === '') {
+            showFormMessage('Please fill in all fields.', 'error');
+            return;
+        }
+        const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        if (!emailRegex.test(String(email).toLowerCase())) {
+            showFormMessage('Please enter a valid email address.', 'error');
+            return;
+        }
+        showFormMessage('Thank you! Your message has been sent.', 'success');
+        contactForm.reset();
+    });
+
+    function showFormMessage(message, type) {
+        formMessage.textContent = message;
+        formMessage.className = type;
+        setTimeout(() => { formMessage.className = ''; formMessage.style.display = 'none';}, 5000);
+    }
+    
+    
+    const book = document.getElementById('book');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    if(book && prevBtn && nextBtn) {
+        const papers = book.querySelectorAll('.paper');
+        const totalPages = papers.length;
+        let currentPage = 0;
+
+        function updateButtons() {
+            prevBtn.disabled = (currentPage === 0);
+            nextBtn.disabled = (currentPage === totalPages);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if(currentPage < totalPages) {
+                papers[currentPage].classList.add('flipped');
+                currentPage++;
+                updateButtons();
+            }
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentPage > 0) {
+                currentPage--;
+                papers[currentPage].classList.remove('flipped');
+                updateButtons();
+            }
+        });
+        
+        updateButtons(); 
+    }
+   
+    const footerLogoContainer = document.getElementById('footer-logo-container');
+    if (footerLogoContainer) {
+        const footerLogoImg = document.getElementById('footer-logo-img');
+        const footerLogoText = document.getElementById('footer-logo-text');
+
+        footerLogoContainer.addEventListener('click', (e) => {
+            e.preventDefault(); 
+            
+            
+            if (footerLogoImg.classList.contains('logo-animate')) return;
+
+           
+            footerLogoImg.classList.add('logo-animate');
+            footerLogoText.classList.add('text-animate');
+
+            
+            footerLogoImg.addEventListener('animationend', () => {
+                footerLogoImg.classList.remove('logo-animate');
+            }, { once: true });
+
+            footerLogoText.addEventListener('animationend', () => {
+                footerLogoText.classList.remove('text-animate');
+            }, { once: true });
+        });
+    }
+   
+});
+</script>
+
+</body>
+</html>

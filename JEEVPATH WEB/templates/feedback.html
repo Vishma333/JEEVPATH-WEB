@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Give Feedback - JEEVPATH</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon" />
+
+    <!-- Fonts & Icons (Using the Free Font Awesome CDN) -->
+    <!-- This ensures that all icons selected from the free library will render correctly. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- Styles -->
+    <style>
+        :root {
+            --primary-color: #2c6df1;
+            --primary-color-dark: #2056c7;
+            --primary-color-glow: rgba(44, 109, 241, 0.3);
+            --text-dark: #1a202c;
+            --text-light: #5a6475;
+            --background-start: #eef1f8;
+            --background-end: #ffffff;
+            --success-bg: #d1fae5;
+            --success-text: #065f46;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+            --transition-speed: 0.3s;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html { 
+            scroll-behavior: smooth; 
+            font-size: 16px; 
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(170deg, var(--background-start) 0%, var(--background-end) 40%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        header {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.6);
+            -webkit-backdrop-filter: blur(20px); /* Safari */
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+        
+        /* ===== START: HEADER LOGO STYLES (MATCHED WITH INDEX.HTML) ===== */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.75rem; /* Space between logo and text */
+        }
+
+        .logo-text {
+            color: var(--text-dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .nav-logo:hover .logo-text {
+            color: var(--primary-color);
+        }
+
+        .svg-logo {
+            height: 65px; 
+            width: auto;
+            transition: height var(--transition-speed) ease;
+        }
+        /* ===== END: HEADER LOGO STYLES ===== */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-speed) ease-out;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-color-dark);
+            transform: translateY(-3px) scale(1.03);
+            /* --- Smooth blue shadow on hover --- */
+            box-shadow: 0 10px 20px var(--primary-color-glow);
+        }
+
+        main {
+            flex-grow: 1;
+            display: grid; /* Use grid for easier centering */
+            place-items: center;
+            padding: 4rem 1.5rem;
+            position: relative; /* For background blob */
+            overflow: hidden;
+        }
+        
+        .shape-blob {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(44, 109, 241, 0.2), rgba(44, 109, 241, 0.05));
+            filter: blur(100px);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: move-blob 20s infinite ease-in-out alternate;
+            z-index: -1;
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+        }
+
+        @keyframes move-blob {
+            from { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            to { transform: translate(-50%, -50%) rotate(360deg) scale(1.2); }
+        }
+
+        .feedback-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            -webkit-backdrop-filter: blur(25px);
+            backdrop-filter: blur(25px);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(44, 109, 241, 0.12);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-card h1 { font-size: 2.5rem; margin-bottom: 0.75rem; color: var(--text-dark); }
+        .feedback-card p { color: var(--text-light); margin-bottom: 2.5rem; font-size: 1.1rem; }
+        .form-group { margin-bottom: 1.5rem; text-align: left; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-dark); }
+        .required { color: var(--primary-color); font-weight: bold; }
+        .input-wrapper { position: relative; }
+        .input-wrapper .fa-solid { /* Changed to fa-solid for guaranteed free access */
+            position: absolute;
+            top: 50%;
+            left: 1.1rem; /* Adjusted for better spacing */
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 0.9rem;
+            transition: color var(--transition-speed) ease;
+        }
+        .input-wrapper input, .input-wrapper textarea {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.2rem; /* Adjusted padding for icons */
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit; font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: all var(--transition-speed) ease;
+        }
+        .input-wrapper textarea { resize: vertical; min-height: 140px; padding-top: 1rem; }
+        .input-wrapper .textarea-icon { top: 1.5rem; transform: none; }
+        .input-wrapper input:focus, .input-wrapper textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px var(--primary-color-glow);
+        }
+        .input-wrapper input:focus + .fa-solid,
+        .input-wrapper textarea:focus + .fa-solid {
+            color: var(--primary-color);
+        }
+
+        /* --- Advanced Custom File Input --- */
+        #attachment { display: none; } /* Hide the real input */
+        .file-upload-wrapper { display: flex; align-items: stretch; gap: 1rem; }
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            border: 2px dashed #ccc;
+            background-color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        .file-label:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        #file-name-display {
+            flex-grow: 1; padding: 0.8rem 1rem; background: #f1f5f9;
+            border-radius: 10px; color: var(--text-light); font-size: 0.9rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5;
+        }
+        /* --- End Custom File Input --- */
+        
+        .btn-submit { width: 100%; padding: 1rem 2rem; font-size: 1.1rem; }
+        #form-message {
+            margin-top: 1.5rem; padding: 1rem; border-radius: 12px;
+            text-align: center; display: none; font-weight: 600;
+        }
+        #form-message.success { background-color: var(--success-bg); color: var(--success-text); display: block; }
+        #form-message.error { background-color: var(--error-bg); color: var(--error-text); display: block; }
+        #form-message::before {
+            font-family: "Font Awesome 6 Free"; font-weight: 900;
+            margin-right: 0.75rem;
+        }
+        #form-message.success::before { content: "\f058"; }
+        #form-message.error::before { content: "\f071"; }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1); border-left-color: var(--primary-color);
+            border-radius: 50%; width: 24px; height: 24px;
+            animation: spin 1s linear infinite; display: none; margin: 1.5rem auto 0;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== START: RESPONSIVE STYLES FOR MOBILE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+            .svg-logo {
+                height: 50px;
+            }
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            main {
+                padding: 2.5rem 1rem;
+            }
+            .feedback-card { 
+                padding: 2rem; 
+            }
+            .feedback-card h1 { 
+                font-size: 2rem; 
+            }
+            .file-upload-wrapper { 
+                flex-direction: column; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 15px; /* Scale down fonts slightly */
+            }
+            .nav-logo {
+                gap: 0.5rem; /* Reduce gap between logo and text */
+            }
+            .logo-text {
+                font-size: 1.2rem; /* Make logo text even smaller */
+            }
+            .btn-text {
+                display: none; /* Hide button text on very small screens */
+            }
+            .btn { /* This now primarily targets the top nav button */
+                padding: 0.6rem; /* Adjust padding for icon only */
+                width: 42px;     /* Create a circular button */
+                height: 42px;
+            }
+            /* ===== START: ADDED THIS RULE TO FIX THE SUBMIT BUTTON ===== */
+            .btn-submit {
+                width: 100%; /* Explicitly set width back to 100% */
+                height: auto; /* Reset the fixed height from the generic .btn rule */
+                padding: 0.9rem 1.5rem; /* Provide appropriate padding */
+                font-size: 1rem; /* Slightly reduce font size for better fit */
+            }
+            /* ===== END: ADDED THIS RULE TO FIX THE SUBMIT BUTTON ===== */
+            .feedback-card {
+                padding: 1.5rem;
+            }
+        }
+        /* ===== END: RESPONSIVE STYLES FOR MOBILE ===== */
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="/" class="nav-logo">
+                <img src="{{ url_for('static', filename='JEEVPATH.png') }}" alt="JEEVPATH Logo" class="svg-logo">
+                <span class="logo-text">JEEVPATH</span>
+            </a>
+            <a href="/" class="btn btn-primary"><i class="fa-solid fa-house"></i> <span class="btn-text">Back to Home</span></a>
+        </div>
+    </header>
+
+    <main>
+        <div class="shape-blob"></div>
+        <div class="feedback-card">
+            <h1>We Value Your Feedback</h1>
+            <p>Your insights help us improve. Please share your thoughts with us.</p>
+
+            <form id="feedback-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <div class="input-wrapper">
+                         <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                         <i class="fa-solid fa-user-pen"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                        <i class="fa-solid fa-at"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedback">Your Message <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="feedback" name="feedback" placeholder="Share your experience, suggestions, or concerns..." required></textarea>
+                        <i class="fa-solid fa-comment-dots textarea-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="attachment">Attach a file (optional)</label>
+                    <div class="file-upload-wrapper">
+                        <label for="attachment" class="file-label">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                            <span>Choose file</span>
+                        </label>
+                        <span id="file-name-display">No file chosen...</span>
+                    </div>
+                    <input type="file" id="attachment" name="file">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit">
+                    <span>Send Feedback</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+                <div class="spinner" id="loading-spinner"></div>
+                <div id="form-message"></div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('feedback-form');
+        const formMessage = document.getElementById('form-message');
+        const spinner = document.getElementById('loading-spinner');
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Form validation for email and message
+            const email = form.querySelector('#email').value;
+            const feedback = form.querySelector('#feedback').value;
+
+            if (!email.trim() || !feedback.trim()) {
+                formMessage.textContent = 'Please fill in the required fields (Email and Message).';
+                formMessage.className = 'error';
+                formMessage.style.display = 'block';
+                return;
+            }
+
+            spinner.style.display = 'block';
+            submitButton.disabled = true;
+            submitButton.querySelector('span').textContent = 'Sending...';
+            formMessage.style.display = 'none';
+
+            const formData = new FormData(form);
+
+            fetch("{{ url_for('send_feedback') }}", {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    formMessage.textContent = data.message;
+                    formMessage.className = 'success';
+                    form.reset();
+                    document.getElementById('file-name-display').textContent = 'No file chosen...'; // Reset file name
+                } else {
+                    formMessage.textContent = 'Error: ' + (data.message || 'An unknown error occurred.');
+                    formMessage.className = 'error';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                formMessage.textContent = 'An unexpected error occurred. Please try again later.';
+                formMessage.className = 'error';
+            })
+            .finally(() => {
+                spinner.style.display = 'none';
+                formMessage.style.display = 'block';
+                submitButton.disabled = false;
+                submitButton.querySelector('span').textContent = 'Send Feedback';
+            });
+        });
+        
+        // --- Script for custom file input ---
+        const fileInput = document.getElementById('attachment');
+        const fileNameDisplay = document.getElementById('file-name-display');
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileNameDisplay.textContent = fileInput.files[0].name;
+            } else {
+                fileNameDisplay.textContent = 'No file chosen...';
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>
